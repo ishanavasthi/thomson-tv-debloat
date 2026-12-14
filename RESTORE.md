@@ -1,0 +1,34 @@
+# Rolling back the TV
+
+## Undo everything
+Run the script from this folder. The TV must have Wireless debugging on.
+
+    ./restore.sh --dry-run     (shows what it would do, changes nothing)
+    ./restore.sh               (does it)
+
+If more than one TV is found, or none, it tells you how to connect and stops.
+You can also pass the TV address: `./restore.sh 192.168.1.x:PORT`
+(the port changes after the TV restarts; see Developer options > Wireless debugging).
+
+What it does, in order:
+1. Re-enables every app that is disabled now but was NOT disabled in the snapshot.
+   `com.android.tv` was disabled at the factory, so it stays disabled.
+2. Puts back any setting listed in `changes/settings-changed.txt` (from the snapshot
+   value, or deletes it if the snapshot had none). Skipped if that file is missing.
+3. If `changes/installed-by-us.txt` lists apps we installed: switches the home screen back
+   to the stock launcher first, checks it works, then removes only those apps.
+4. Waits 15 seconds, then prints the disabled list and PASS or FAIL against the snapshot.
+
+When it finishes, reboot the TV once.
+
+## Re-enable one app by hand
+    adb -s 192.168.1.x:PORT shell pm enable <package.name>
+
+## What the script does not undo
+- Nothing was uninstalled, so there is nothing to reinstall.
+- App data is untouched (it never clears data).
+- It never disables or removes stock apps.
+
+## Last resort
+On the TV: Settings > Device Preferences > Reset. This wipes accounts and apps.
+The snapshot is in `tv-backup/` for reference.

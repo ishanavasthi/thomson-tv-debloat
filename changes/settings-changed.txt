@@ -1,0 +1,4 @@
+global window_animation_scale
+global transition_animation_scale
+global animator_duration_scale
+secure screensaver_components

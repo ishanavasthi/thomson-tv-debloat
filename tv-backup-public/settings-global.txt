@@ -1,0 +1,4 @@
+# Sanitized factory values, only the keys listed in changes/settings-changed.txt.
+# A key with no line here did not exist at factory time; restore.sh deletes it.
+window_animation_scale=1.0
+transition_animation_scale=1.0

@@ -1,0 +1,9 @@
+# Thomson SPPL 2K ANDROID TV (sauve, RTD2841A, Android TV 14, UKRE.260524.055) - batch 1a
+# Tracking, feedback and idle leftovers. Same entries as cleanyourtv examples/thomson-43rt1055 plus Health Connect.
+tv.anoki.acr.anokiacroptin                   # Anoki ACR: recognises what is on screen for ad targeting
+com.google.android.feedback
+com.android.tv.feedbackconsent
+android.autoinstalls.config.rplus.device     # Play auto-installs of partner apps
+com.google.android.syncadapters.calendar
+com.android.healthconnect.controller
+com.android.health.connect.backuprestore

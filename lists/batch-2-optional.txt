@@ -1,0 +1,6 @@
+# batch 2 - optional apps the owner chose to turn off (2026-12-15). Chromecast and YouTube Music kept on purpose.
+com.google.android.videos                    # Google TV / Play Movies app and its 2 TV inputs
+com.google.android.play.games                # Play Games
+com.realsil.ota                              # firmware updater for Bluetooth remotes; this remote is infrared
+com.google.android.tv.dfuservice             # remote firmware updates and Find my remote
+com.google.android.backdrop                  # Ambient screensaver (~77 MB while running); screensaver switched to Colors first

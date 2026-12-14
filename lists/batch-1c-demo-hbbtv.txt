@@ -1,0 +1,3 @@
+# batch 1c - store demo mode and the Vewd HbbTV engine (India has no HbbTV; only the Live TV app's optional library names it)
+com.realtek.retailmode
+com.vewd.core.service

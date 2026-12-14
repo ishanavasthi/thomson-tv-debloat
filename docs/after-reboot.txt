@@ -1,0 +1,33 @@
+ 04:40:08 up  1:59,  0 users,  load average: 29.99, 25.40, 24.26
+shutdown,userrequested
+shutdown,userrequested,1797282638
+cold,1514771650
+cold,1514764861
+shutdown,userrequested
+---
+package:android.autoinstalls.config.rplus.device
+package:com.android.adservices.api
+package:com.android.federatedcompute.services
+package:com.android.health.connect.backuprestore
+package:com.android.healthconnect.controller
+package:com.android.ondevicepersonalization.services
+package:com.android.tv
+package:com.android.tv.feedbackconsent
+package:com.google.android.backdrop
+package:com.google.android.feedback
+package:com.google.android.play.games
+package:com.google.android.syncadapters.calendar
+package:com.google.android.tv.dfuservice
+package:com.google.android.videos
+package:com.realsil.ota
+package:com.realtek.retailmode
+package:com.vewd.core.service
+package:tv.anoki.acr.anokiacroptin
+---
+com.android.dreams.basic/com.android.dreams.basic.Colors
+0.5
+0.5
+  mFocusedApp=ActivityRecord{b1ca388 u0 com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity t15055}
+com.google.android.tvlauncher/.MainActivity
+4
+MemAvailable:     235800 kB

@@ -1,0 +1,4 @@
+# batch 1b - Android Privacy Sandbox ad services (accepted pm disable-user on the identical tested unit)
+com.android.adservices.api
+com.android.ondevicepersonalization.services
+com.android.federatedcompute.services

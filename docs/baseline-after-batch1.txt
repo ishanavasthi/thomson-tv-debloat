@@ -1,0 +1,40 @@
+---
+[init.svc.drm]: [running]
+[init.svc.mediadrm]: [running]
+---BT
+  state: ON
+  name: <device name>
+  Name: <device name>
+  ConnectionState: STATE_DISCONNECTED
+  State: ON
+  Bonded devices:
+AdapterState:
+ rec[0]: time=12-15 02:41:05.160 processed=OffState org=OffState dest=TurningBleOnState what=3(0x3) BLE_TURN_ON
+ rec[1]: time=12-15 02:41:05.447 processed=TurningBleOnState org=TurningBleOnState dest=BleOnState what=7(0x7) BLE_STARTED
+ rec[2]: time=12-15 02:41:05.457 processed=BleOnState org=BleOnState dest=TurningOnState what=1(0x1) USER_TURN_ON
+ rec[3]: time=12-15 02:41:05.810 processed=TurningOnState org=TurningOnState dest=OnState what=5(0x5) BREDR_STARTED
+curState=OnState
+      PlayState: null
+    BTAudio Playback State change Event:
+  BTAudio Audio Playback State Events:
+---INPUT
+    3: virtual-search
+    1: rtk_keypad
+    2: IR_HKIR
+    0: 'PointerEventDispatcher0 (server)', 
+    483: channelName='6ffa5f4 com.google.android.backdrop/android.service.dreams.DreamActivity (server)', windowName='6ffa5f4 com.google.android.backdrop/android.service.dreams.DreamActivity (server)', status=NORMAL, monitor=false, responsive=true
+    411: channelName='50391d1 com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.MainActivity (server)', windowName='50391d1 com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.MainActivity (server)', status=NORMAL, monitor=false, responsive=true
+    474: channelName='b8a5ab8 in.startv.hotstar/com.hotstar.MainActivity (server)', windowName='b8a5ab8 in.startv.hotstar/com.hotstar.MainActivity (server)', status=NORMAL, monitor=false, responsive=true
+    468: channelName='21ce3a8 com.netflix.ninja/com.netflix.ninja.MainActivity (server)', windowName='21ce3a8 com.netflix.ninja/com.netflix.ninja.MainActivity (server)', status=NORMAL, monitor=false, responsive=true
+    427: channelName='5c1e070 com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity (server)', windowName='5c1e070 com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity (server)', status=NORMAL, monitor=false, responsive=true
+    225: channelName='7753008 com.android.systemui.wallpapers.ImageWallpaper (server)', windowName='7753008 com.android.systemui.wallpapers.ImageWallpaper (server)', status=NORMAL, monitor=false, responsive=true
+    416: channelName='bf40924 ShellDropTarget (server)', windowName='bf40924 ShellDropTarget (server)', status=NORMAL, monitor=false, responsive=true
+    189: channelName='PointerEventDispatcher0 (server)', windowName='PointerEventDispatcher0 (server)', status=NORMAL, monitor=true, responsive=true
+---MEM
+MemFree:           22364 kB
+MemAvailable:     168872 kB
+Cached:           240404 kB
+SwapCached:        43844 kB
+---SCR
+
+1

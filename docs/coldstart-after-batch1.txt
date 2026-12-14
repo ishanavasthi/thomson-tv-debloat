@@ -1,0 +1,9 @@
+com.netflix.ninja run1: TotalTime: 1690 WaitTime: 1708 
+com.netflix.ninja run2: TotalTime: 1496 WaitTime: 1537 
+in.startv.hotstar run1: TotalTime: 4316 WaitTime: 4614 
+in.startv.hotstar run2: TotalTime: 2475 WaitTime: 2509 
+com.google.android.youtube.tv run1: 
+com.google.android.youtube.tv run2: 
+com.android.tv.settings run1: TotalTime: 4403 WaitTime: 4421 
+com.android.tv.settings run2: TotalTime: 859 WaitTime: 870 
+MemAvailable:     202560 kB

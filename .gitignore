@@ -1,0 +1,11 @@
+# third-party clones: documented by URL + commit in README, not committed
+repos/
+# TV screenshots (may show an account email)
+shots/
+# raw device snapshot (serials, ids, accounts); the sanitized copy is tv-backup-public/
+tv-backup/
+# recovery records written by cleanyourtv contain absolute paths and the TV address
+changes/recovery-*.json
+# original unsanitized working notes; sanitized copies live in docs/
+work/
+.DS_Store
