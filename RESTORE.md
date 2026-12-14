@@ -25,8 +25,9 @@ When it finishes, reboot the TV once.
     adb -s 192.168.1.x:PORT shell pm enable <package.name>
 
 ## What the script does not undo
-- Nothing was uninstalled, so there is nothing to reinstall.
-- App data is untouched (it never clears data).
+- Four user-installed apps were uninstalled on the owner's request: BombSquad, Red Ball 4, Chess and Google TV / Play Movies (`com.google.android.videos`). The script cannot bring them back; reinstall them from the Play Store on the TV. See `changes/uninstalled-on-request.txt`.
+- The data and cache of the disabled Ambient screensaver (`com.google.android.backdrop`) were cleared with `pm clear`; the script never clears data and cannot undo that.
+- `com.realsil.ota` and `com.google.android.tv.dfuservice` were re-enabled on 2026-12-15 (the TV has a paired Bluetooth remote), so they are no longer disabled and need no restoring.
 - It never disables or removes stock apps.
 
 ## Last resort

@@ -1,0 +1,7 @@
+# Uninstalled on the owner's request 2026-12-15 (user-installed apps; restore.sh cannot bring these back).
+# To get one back: open Play Store on the TV and install it again.
+net.froemling.bombsquad            # BombSquad (game)
+com.FDGEntertainment.redball4.gp   # Red Ball 4 (game)
+com.pirinel.chess                  # Chess (game)
+com.google.android.videos          # Google TV / Play Movies (was disabled in batch 2, then uninstalled)
+# Also: com.google.android.backdrop app data + cache cleared (pm clear) while disabled.

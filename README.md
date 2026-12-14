@@ -1,7 +1,7 @@
 # thomson-tv-debloat
 
 Notes, package lists and an undo script from turning off unneeded apps on a Thomson 43-inch Android TV (India).
-Nothing was uninstalled. Every change can be rolled back from a Mac in a few minutes.
+Apps were switched off, not removed, so those changes roll back from a Mac in a few minutes. The exception: four user-installed apps were uninstalled on the owner's request (see below); `restore.sh` cannot bring those back.
 
 ## The TV
 
@@ -10,7 +10,8 @@ Nothing was uninstalled. Every change can be rolled back from a Mac in a few min
 | Model string | `SPPL 2K ANDROID TV` (Thomson 43" FA series, sold in India) |
 | Board | Realtek RTD2841A, codename `sauve` |
 | Software | Android TV 14, build `UKRE.260524.055` |
-| Memory | 1 GB RAM (about 210 MB free on the stock home screen) |
+| Memory | 1 GB RAM (about 200 MB available before the changes, about 259 MB right after a full reboot) |
+| Storage | free space went from 1.07 GB (25%) to 1.85 GB (44%) |
 | Home screen | stock `com.google.android.tvlauncher` (unchanged) |
 
 This is the same build as the `thomson-43rt1055` list in the cleanyourtv project (see Credits).
@@ -18,12 +19,13 @@ This is the same build as the `thomson-43rt1055` list in the cleanyourtv project
 ## How it was done
 
 Over wireless adb, using only `pm disable-user --user 0`. That switches an app off for the TV's user.
-The app stays on the TV and can be switched back on at any time. Nothing was uninstalled, and no app data was cleared.
+The app stays on the TV and can be switched back on at any time. Disabling never uninstalls anything or clears data.
+Afterwards, on the owner's request, four user-installed apps were uninstalled and the data of the disabled Ambient screensaver was cleared (see "Uninstalled on request").
 After each batch the home screen was checked and the log scanned for crashes; after batches 1a to 1c Netflix, Hotstar and YouTube were opened too. Batch 2 has no logged app check yet.
 
 ## What was changed
 
-17 apps switched off, in four batches. (`com.android.tv` was already disabled at the factory and is left as it was.)
+14 apps are switched off now, in four batches (17 were disabled at first; two were re-enabled and one was later uninstalled). (`com.android.tv` was already disabled at the factory and is left as it was.)
 
 | Package | What it is | Batch |
 |---|---|---|
@@ -39,13 +41,27 @@ After each batch the home screen was checked and the log scanned for crashes; af
 | `com.android.federatedcompute.services` | Federated learning for ads/personalisation | 1b |
 | `com.realtek.retailmode` | Shop-floor demo mode | 1c |
 | `com.vewd.core.service` | Vewd browser engine for HbbTV (interactive broadcast TV, not broadcast in India) | 1c |
-| `com.google.android.videos` | Google TV / Play Movies app and its two TV inputs | 2 |
+| ~~`com.google.android.videos`~~ | Google TV / Play Movies. Was disabled, then **uninstalled** on request (see below) | 2 |
 | `com.google.android.play.games` | Play Games | 2 |
-| `com.realsil.ota` | Firmware updater for Bluetooth remotes (this remote is infrared) | 2 |
-| `com.google.android.tv.dfuservice` | Remote firmware updates and "Find my remote" | 2 |
+| ~~`com.realsil.ota`~~ | Firmware updater for Bluetooth remotes. **Re-enabled 2026-12-15**: the TV has a paired Bluetooth LE remote, so it stays on | 2 |
+| ~~`com.google.android.tv.dfuservice`~~ | Remote firmware updates and "Find my remote". **Re-enabled 2026-12-15**, same reason | 2 |
 | `com.google.android.backdrop` | Ambient screensaver (about 77 MB of RAM while running) | 2 |
 
 The exact lists are in [`lists/`](lists/). The evidence behind each one (what depends on it, what it was doing) is in [`docs/audit.md`](docs/audit.md).
+
+## Uninstalled on request
+
+These were uninstalled (not disabled) on 2026-12-15 at the owner's request. **`restore.sh` cannot bring them back; reinstall them from the Play Store on the TV.**
+The list is in [`changes/uninstalled-on-request.txt`](changes/uninstalled-on-request.txt).
+
+| Package | What it was |
+|---|---|
+| `net.froemling.bombsquad` | BombSquad (game) |
+| `com.FDGEntertainment.redball4.gp` | Red Ball 4 (game) |
+| `com.pirinel.chess` | Chess (game) |
+| `com.google.android.videos` | Google TV / Play Movies |
+
+Also, the Ambient screensaver's (`com.google.android.backdrop`, disabled) data and cache were cleared with `pm clear`. Re-enabling it works, but it starts like a fresh install.
 
 ## Settings changed
 
@@ -65,6 +81,7 @@ The exact lists are in [`lists/`](lists/). The evidence behind each one (what de
 | `com.google.android.apps.mediashell` | Chromecast built-in (casting from phones) |
 | YouTube Music (`com.google.android.youtube.tvmusic`) | Kept by choice |
 | `com.google.android.tv.remote.service` | Needed for the voice/mic button and the phone remote |
+| `com.realsil.ota`, `com.google.android.tv.dfuservice` | Remote firmware updates for the paired Bluetooth remote (re-enabled after a first, wrong guess that the remote was infrared-only) |
 | Realtek TV, HDMI, tuner and input packages (`com.realtek.*`, `com.android.providers.tv`) | They are the TV. Disabling them breaks inputs, channels or the Input/Settings buttons |
 | `com.google.android.tvrecommendations` and `com.realtek.leanbacklauncher.partnercustomizer` | The stock launcher (Home) reads them for its rows. Only safe to turn off after a different launcher is Home |
 | `com.cltv.fast` | Free-channel Live TV add-on tied into the Live TV app. **Pending check**; it is not disabled until that is looked at |
@@ -105,7 +122,7 @@ Details are in [`RESTORE.md`](RESTORE.md).
 
     adb -s 192.168.1.x:<port> shell pm enable <package>
 
-For example `pm enable com.google.android.videos` brings back the Google TV / Play Movies app.
+This works only for apps that are still on the TV (disabled). Google TV / Play Movies (`com.google.android.videos`) was uninstalled, so it has to be reinstalled from the Play Store.
 
 ### Put the screensaver and animations back by hand
 
@@ -120,6 +137,21 @@ Or with adb:
 ### Last resort
 
 Settings > Device Preferences > Reset. This wipes everything: accounts, apps and settings.
+
+## Reboot test
+
+Passed (2026-12-15). After `adb reboot`: every disabled package was still disabled, the animation scales (0.5) and the screensaver (Colors) held, and the stock Home screen came up.
+
+## Known issues (not caused by the debloat)
+
+- **Remote microphone / voice does not work.** The remote has no dedicated mic button and voice last worked about a year ago, so this predates the changes. Logs show the Bluetooth remote reaches the TV but every connection drops within about 0.1 s (`CONNECTION_FAILED_ESTABLISHMENT`), typical of a stale pairing. Suggested fix: Settings > Remotes & Accessories > select the remote > **Forget**, then pair it again with the button combination from the remote's manual.
+- **Google "Verify it's you" prompt when opening the Play Store.** Google is asking one of the Google accounts on the TV for its password again. It is server-side and unrelated to the debloat. Pressing Back dismisses it; signing in again for that account stops it.
+- **JioHotstar "Invalid user session" (HTTP_401).** Already present in the very first screenshot, before any change. Fixed by clearing the app's data; sign-in is pending.
+
+## Closing the debugging door
+
+After a reboot this TV opens network adb on port 5555 by itself while debugging is on. When you are done with adb:
+Settings > System > Developer options > turn **Wireless debugging** off and **USB debugging** off, then restart the TV.
 
 ## Repo layout
 
@@ -142,6 +174,7 @@ In the `docs/` notes the TV's address is written as `192.168.1.x:<port>` and loc
 
 ## Next steps / not done yet
 
+- **Home-screen ads are still there.** The stock launcher shows a "Sponsored" banner and a "Sponsored by JioHotstar" row. Next step: replace the home screen.
 - **Custom launcher.** Not installed. The one in cleanyourtv (`launcher/`) must be built first and needs JDK 17+ and the Android SDK, or Docker; see [`docs/launcher-scope.md`](docs/launcher-scope.md). Easier alternatives from the Play Store: Projectivy Launcher or FLauncher. Once one of them is Home, `tvrecommendations` and `partnercustomizer` can be looked at again.
-- **DRM playback check.** TODO: fill in. Netflix, Hotstar and YouTube opened without crashes after batches 1a to 1c (batch 2 has no logged app check yet; see [`docs/apply-log.md`](docs/apply-log.md)); only YouTube playback was confirmed. Still to confirm on the TV with the remote: protected playback (Netflix and Hotstar titles, Widevine) after a full reboot.
+- **DRM / playback.** Netflix playback was verified by the owner after the changes (picture and sound, HD), and the logs show Widevine L1 supported and licence keys granted. TODO: confirm JioHotstar playback once its sign-in is done (see Known issues).
 - **`com.cltv.fast`.** Pending check (see above).

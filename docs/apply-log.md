@@ -46,3 +46,10 @@ Env: TV_ADB_BINARY=/opt/homebrew/bin/adb TV_HOST=192.168.1.x:<port>; run from RE
 ## End
 - `sleep 15`, `adb shell sync` (rc 0).
 - `restore.sh --dry-run`: "packages to enable: 12" = exactly the 12 listed packages (autoinstalls, adservices.api, federatedcompute, healthconnect.backuprestore, healthconnect.controller, ondevicepersonalization, tv.feedbackconsent, google.android.feedback, syncadapters.calendar, retailmode, vewd.core.service, anoki.acr); com.android.tv not touched. Settings: window and transition -> 1.0, animator_duration_scale -> delete. Step 3 skipped (no installed-by-us entries). It ended with "FAIL: disabled set differs from the snapshot", which is the expected result of a dry run (nothing re-enabled). Dry run only; real restore NOT run.
+
+## Addendum 2026-12-15 (after the first commit)
+- `com.realsil.ota` and `com.google.android.tv.dfuservice` re-enabled: the TV has a paired Bluetooth LE remote (the earlier "infrared" note was wrong).
+- Uninstalled on request: BombSquad, Red Ball 4, Chess, `com.google.android.videos`. Ambient screensaver data/cache cleared (`pm clear`).
+- Storage free 1.07 GB (25%) -> 1.85 GB (44%). MemAvailable about 200 MB before, about 259 MB after a full reboot.
+- Reboot test PASSED: disabled packages stayed disabled, animation scales and screensaver held, stock Home came up.
+- Netflix playback verified (HD, Widevine L1, licence keys granted). JioHotstar had a pre-existing HTTP_401 session error; app data cleared, sign-in pending.
