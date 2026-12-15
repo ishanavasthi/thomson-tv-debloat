@@ -10,9 +10,9 @@ Apps were switched off, not removed, so those changes roll back from a Mac in a 
 | Model string | `SPPL 2K ANDROID TV` (Thomson 43" FA series, sold in India) |
 | Board | Realtek RTD2841A, codename `sauve` |
 | Software | Android TV 14, build `UKRE.260524.055` |
-| Memory | 1 GB RAM (about 200 MB available before the changes, about 259 MB right after a full reboot) |
+| Memory | 1 GB RAM (about 200 MB available before the changes, about 259 MB right after a full reboot with the stock home, about 348 MB with the new launcher) |
 | Storage | free space went from 1.07 GB (25%) to 1.85 GB (44%) |
-| Home screen | stock `com.google.android.tvlauncher` (unchanged) |
+| Home screen | cleanyourtv launcher `com.gathin.tvhome` (stock `com.google.android.tvlauncher` is switched off, not removed) |
 
 This is the same build as the `thomson-43rt1055` list in the cleanyourtv project (see Credits).
 
@@ -25,7 +25,7 @@ After each batch the home screen was checked and the log scanned for crashes; af
 
 ## What was changed
 
-14 apps are switched off now, in four batches (17 were disabled at first; two were re-enabled and one was later uninstalled). (`com.android.tv` was already disabled at the factory and is left as it was.)
+17 apps are switched off now, in five steps (17 were disabled at first; two were re-enabled and one was later uninstalled; then batch 3 and the launcher switch added three). (`com.android.tv` was already disabled at the factory and is left as it was.)
 
 | Package | What it is | Batch |
 |---|---|---|
@@ -46,6 +46,24 @@ After each batch the home screen was checked and the log scanned for crashes; af
 | ~~`com.realsil.ota`~~ | Firmware updater for Bluetooth remotes. **Re-enabled 2026-12-15**: the TV has a paired Bluetooth LE remote, so it stays on | 2 |
 | ~~`com.google.android.tv.dfuservice`~~ | Remote firmware updates and "Find my remote". **Re-enabled 2026-12-15**, same reason | 2 |
 | `com.google.android.backdrop` | Ambient screensaver (about 77 MB of RAM while running) | 2 |
+| `com.realtek.leanbacklauncher.partnercustomizer` | Only feeds the stock launcher's partner rows and Inputs button | 3 |
+| `com.google.android.tvrecommendations` | Stock home's recommendation / "Sponsored" row backend | 3 |
+| `com.google.android.tvlauncher` | Stock home screen. Switched off by the launcher installer once the new one became Home | launcher |
+
+Batch 3 ([`lists/batch-3-stock-home-feed.txt`](lists/batch-3-stock-home-feed.txt)) was only applied after the new launcher was Home.
+
+## Custom launcher (Home)
+
+Installed 2026-12-15: the **cleanyourtv** launcher, package `com.gathin.tvhome` (625 KB APK), set as Home. It was built on the owner's home server in cleanyourtv's Docker build (`tools/docker-build.sh`, upstream commit `30b33f18004ff56db85a6c015cdfa75e6cf711fd`) and installed with `SKIP_BUILD=1 TV_HOST=<ip:port> launcher/build-and-install.sh`, which also disabled `com.google.android.tvlauncher` and set the new Home.
+
+The only change to cleanyourtv before the build is in `launcher/app/src/main/res/values/config.xml`, saved as [`launcher/config.xml.patch`](launcher/config.xml.patch):
+
+- `dock_apps`: Netflix, JioHotstar (`in.startv.hotstar`), Prime Video, YouTube
+- `hidden_apps`: `com.realtek.tv`
+- `live_tv_package`: `com.realtek.tv`
+
+The APK is signed with a debug key that lives in the server's Docker volume `cleanyourtv-gradle`. Future updates must be built the same way, or the old app must be uninstalled first (Android refuses an update signed with a different key).
+`changes/installed-by-us.txt` lists the launcher so that `restore.sh` can put the stock home back and uninstall it.
 
 The exact lists are in [`lists/`](lists/). The evidence behind each one (what depends on it, what it was doing) is in [`docs/audit.md`](docs/audit.md).
 
@@ -83,7 +101,6 @@ Also, the Ambient screensaver's (`com.google.android.backdrop`, disabled) data a
 | `com.google.android.tv.remote.service` | Needed for the voice/mic button and the phone remote |
 | `com.realsil.ota`, `com.google.android.tv.dfuservice` | Remote firmware updates for the paired Bluetooth remote (re-enabled after a first, wrong guess that the remote was infrared-only) |
 | Realtek TV, HDMI, tuner and input packages (`com.realtek.*`, `com.android.providers.tv`) | They are the TV. Disabling them breaks inputs, channels or the Input/Settings buttons |
-| `com.google.android.tvrecommendations` and `com.realtek.leanbacklauncher.partnercustomizer` | The stock launcher (Home) reads them for its rows. Only safe to turn off after a different launcher is Home |
 | `com.cltv.fast` | Free-channel Live TV add-on tied into the Live TV app. **Pending check**; it is not disabled until that is looked at |
 
 ## How to undo from this Mac
@@ -138,15 +155,34 @@ Or with adb:
 
 Settings > Device Preferences > Reset. This wipes everything: accounts, apps and settings.
 
+## Results
+
+Measured with cleanyourtv's `tools/bench.py` (24 key presses x 2 series), stock home vs the new launcher, on the TV after the debloat. Raw output is in [`docs/bench/`](docs/bench/) (`stock.json`, `cleanyourtv.json`; the TV address is replaced by `<tv>`).
+
+| Measure | Stock home | cleanyourtv launcher |
+|---|---|---|
+| Launcher memory (PSS) | 75 MB | 39 MB |
+| Idle CPU, whole device | 6.2% | 4.0% |
+| Idle CPU, launcher | 10.2% | 0% |
+| App cold start, p50 | 1690 ms | 695 ms |
+| Focus movement finished, p50 | 1204 ms | 713 ms |
+| First reacting frame after a key, p50 | 17.5 ms | 120 ms |
+| First reacting frame after a key, p95 | 26 ms | 129 ms |
+| Jank | 0.08% | 0.12% |
+| Free RAM about 1 min after a reboot | about 259 MB (about 200 MB before any change) | about 348 MB |
+
+One trade-off: the stock home reacts to a key sooner (first frame after about 18 ms against about 120 ms), but the new launcher finishes the move faster and uses far less memory. The new launcher's key-to-first-frame delay is about 0.1 s.
+
 ## Reboot test
 
-Passed (2026-12-15). After `adb reboot`: every disabled package was still disabled, the animation scales (0.5) and the screensaver (Colors) held, and the stock Home screen came up.
+Passed (2026-12-15), twice. With the stock home: after `adb reboot`, every disabled package was still disabled, the animation scales (0.5) and the screensaver (Colors) held, and the stock Home screen came up.
+With the new launcher: it came up as Home by itself; Netflix, JioHotstar, YouTube and Prime Video all open from it; no crashes in logcat.
 
 ## Known issues (not caused by the debloat)
 
 - **Remote microphone / voice does not work.** The remote has no dedicated mic button and voice last worked about a year ago, so this predates the changes. Logs show the Bluetooth remote reaches the TV but every connection drops within about 0.1 s (`CONNECTION_FAILED_ESTABLISHMENT`), typical of a stale pairing. Suggested fix: Settings > Remotes & Accessories > select the remote > **Forget**, then pair it again with the button combination from the remote's manual.
 - **Google "Verify it's you" prompt when opening the Play Store.** Google is asking one of the Google accounts on the TV for its password again. It is server-side and unrelated to the debloat. Pressing Back dismisses it; signing in again for that account stops it.
-- **JioHotstar "Invalid user session" (HTTP_401).** Already present in the very first screenshot, before any change. Fixed by clearing the app's data; sign-in is pending.
+- **JioHotstar "Invalid user session" (HTTP_401).** Already present in the very first screenshot, before any change. Fixed by clearing the app's data and signing in again; the owner confirmed it works.
 
 ## Closing the debugging door
 
@@ -158,8 +194,11 @@ Settings > System > Developer options > turn **Wireless debugging** off and **US
 | Path | What |
 |---|---|
 | `restore.sh`, `RESTORE.md` | The undo script and its plain-language notes |
+| `launcher/config.xml.patch` | The one config change made to the cleanyourtv launcher before building it |
+| `docs/bench/` | Benchmark output, stock home vs the new launcher |
 | `lists/` | The exact packages disabled, per batch |
 | `changes/settings-changed.txt` | Settings the script restores |
+| `changes/installed-by-us.txt` | Apps we installed (the launcher); the script removes them after restoring the stock home |
 | `tv-backup-public/` | Sanitized factory snapshot the script can use |
 | `docs/` | Working notes: `audit.md` (26-package evidence audit), `research.md` (what other people did), `launcher-scope.md` (custom launcher scoping), `apply-log.md`, and before/after checks |
 
@@ -174,7 +213,7 @@ In the `docs/` notes the TV's address is written as `192.168.1.x:<port>` and loc
 
 ## Next steps / not done yet
 
-- **Home-screen ads are still there.** The stock launcher shows a "Sponsored" banner and a "Sponsored by JioHotstar" row. Next step: replace the home screen.
-- **Custom launcher.** Not installed. The one in cleanyourtv (`launcher/`) must be built first and needs JDK 17+ and the Android SDK, or Docker; see [`docs/launcher-scope.md`](docs/launcher-scope.md). Easier alternatives from the Play Store: Projectivy Launcher or FLauncher. Once one of them is Home, `tvrecommendations` and `partnercustomizer` can be looked at again.
-- **DRM / playback.** Netflix playback was verified by the owner after the changes (picture and sound, HD), and the logs show Widevine L1 supported and licence keys granted. TODO: confirm JioHotstar playback once its sign-in is done (see Known issues).
+- **Close the debugging port.** Network adb is still on; see "Closing the debugging door" above.
+- **DRM / playback: done.** Netflix playback was verified by the owner after the changes (picture and sound, HD), the logs show Widevine L1 supported and licence keys granted, and the owner confirmed JioHotstar playback after the data clear and sign-in.
+- **Launcher themes.** Themes from cleanyourtv's `themes/` folder can be pushed to the TV later without rebuilding the launcher.
 - **`com.cltv.fast`.** Pending check (see above).

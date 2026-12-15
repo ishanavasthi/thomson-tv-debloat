@@ -15,11 +15,24 @@ What it does, in order:
    `com.android.tv` was disabled at the factory, so it stays disabled.
 2. Puts back any setting listed in `changes/settings-changed.txt` (from the snapshot
    value, or deletes it if the snapshot had none). Skipped if that file is missing.
-3. If `changes/installed-by-us.txt` lists apps we installed: switches the home screen back
-   to the stock launcher first, checks it works, then removes only those apps.
+3. If `changes/installed-by-us.txt` lists apps we installed (the cleanyourtv launcher,
+   `com.gathin.tvhome`): switches the home screen back to the stock launcher first, checks it
+   works, then removes only those apps.
 4. Waits 15 seconds, then prints the disabled list and PASS or FAIL against the snapshot.
 
 When it finishes, reboot the TV once.
+
+A full run plans: re-enable 17 packages (including `com.google.android.tvlauncher`,
+`com.google.android.tvrecommendations` and `com.realtek.leanbacklauncher.partnercustomizer`),
+put the 4 settings back, set the stock Home, then uninstall `com.gathin.tvhome`.
+
+## Removing the custom launcher
+Automatic: `restore.sh` does it (step 3). If you need to do it by hand:
+
+    adb -s 192.168.1.x:PORT shell pm enable com.google.android.tvlauncher
+    adb -s 192.168.1.x:PORT shell cmd package set-home-activity com.google.android.tvlauncher/.MainActivity
+
+Then uninstall the launcher on the TV: Settings > Apps > the launcher (`com.gathin.tvhome`) > Uninstall.
 
 ## Re-enable one app by hand
     adb -s 192.168.1.x:PORT shell pm enable <package.name>

@@ -1,0 +1,4 @@
+# batch 3 - only after the cleanyourtv launcher is Home (2026-12-15). Same as the LAST step of cleanyourtv examples/thomson-43rt1055.
+com.realtek.leanbacklauncher.partnercustomizer   # only feeds the stock launcher's partner rows and Inputs button
+com.google.android.tvrecommendations             # stock home's recommendation / sponsored-row backend
+# com.google.android.tvlauncher was disabled by launcher/build-and-install.sh itself

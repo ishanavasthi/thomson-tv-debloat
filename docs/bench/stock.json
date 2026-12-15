@@ -1,0 +1,487 @@
+{
+  "launcher": "com.google.android.tvlauncher/.MainActivity",
+  "version": "7.8.9-1024466822-f",
+  "package": "com.google.android.tvlauncher",
+  "host": "<tv>",
+  "timing": "key",
+  "environment": {
+    "android_release": "14",
+    "sdk": "34",
+    "model": "SPPL 2K ANDROID TV",
+    "fingerprint": "THOMSON/SPPL_2K_RT41/sauve:14/UKRE.260524.055/16101080:user/release-keys"
+  },
+  "keys": {
+    "series": 2,
+    "per_series": 24,
+    "measured": 48,
+    "lost": 0
+  },
+  "response_ms": {
+    "p50": 17.5,
+    "p95": 26.4,
+    "p99": 61.8,
+    "max": 61.8,
+    "n": 48
+  },
+  "movement_ms": {
+    "p50": 1204.1,
+    "p95": 1240.1,
+    "p99": 1251.5,
+    "max": 1251.5,
+    "n": 48
+  },
+  "jank_pct": 0.08,
+  "frames": 3552,
+  "janky_frames": 3,
+  "cold_start_ms": {
+    "p50": 1690,
+    "p95": 2840,
+    "p99": 2840,
+    "max": 2840,
+    "n": 5
+  },
+  "return_to_home_ms": {
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "n": 0
+  },
+  "idle_cpu_pct": 6.2,
+  "idle_launcher_cpu_pct": 10.2,
+  "pss_mb": 75,
+  "samples": [
+    {
+      "series": 1,
+      "key": 22,
+      "measured": true,
+      "response_ms": 61.8,
+      "movement_ms": 374.9,
+      "frames": 72,
+      "janky": 3
+    },
+    {
+      "series": 1,
+      "key": 22,
+      "measured": true,
+      "response_ms": 23.4,
+      "movement_ms": 1240.1,
+      "frames": 75,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 22,
+      "measured": true,
+      "response_ms": 21.6,
+      "movement_ms": 1236.9,
+      "frames": 75,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 21,
+      "measured": true,
+      "response_ms": 16.7,
+      "movement_ms": 1199.2,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 21,
+      "measured": true,
+      "response_ms": 13.6,
+      "movement_ms": 1243.6,
+      "frames": 77,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 21,
+      "measured": true,
+      "response_ms": 18.4,
+      "movement_ms": 1251.5,
+      "frames": 76,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 20,
+      "measured": true,
+      "response_ms": 17.7,
+      "movement_ms": 1215.1,
+      "frames": 75,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 22,
+      "measured": true,
+      "response_ms": 15.3,
+      "movement_ms": 1198.5,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 22,
+      "measured": true,
+      "response_ms": 21.8,
+      "movement_ms": 1187.6,
+      "frames": 72,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 21,
+      "measured": true,
+      "response_ms": 21.2,
+      "movement_ms": 1203.2,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 21,
+      "measured": true,
+      "response_ms": 12.3,
+      "movement_ms": 1194.1,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 19,
+      "measured": true,
+      "response_ms": 24.0,
+      "movement_ms": 1208.0,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 22,
+      "measured": true,
+      "response_ms": 16.7,
+      "movement_ms": 1214.8,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 22,
+      "measured": true,
+      "response_ms": 12.9,
+      "movement_ms": 1211.4,
+      "frames": 75,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 22,
+      "measured": true,
+      "response_ms": 16.1,
+      "movement_ms": 1214.8,
+      "frames": 75,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 21,
+      "measured": true,
+      "response_ms": 19.4,
+      "movement_ms": 1218.3,
+      "frames": 75,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 21,
+      "measured": true,
+      "response_ms": 14.1,
+      "movement_ms": 1212.4,
+      "frames": 75,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 21,
+      "measured": true,
+      "response_ms": 24.4,
+      "movement_ms": 1208.6,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 20,
+      "measured": true,
+      "response_ms": 15.3,
+      "movement_ms": 1194.3,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 22,
+      "measured": true,
+      "response_ms": 16.4,
+      "movement_ms": 1183.0,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 22,
+      "measured": true,
+      "response_ms": 11.9,
+      "movement_ms": 1193.1,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 21,
+      "measured": true,
+      "response_ms": 12.4,
+      "movement_ms": 1192.3,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 21,
+      "measured": true,
+      "response_ms": 14.5,
+      "movement_ms": 1195.7,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 1,
+      "key": 19,
+      "measured": true,
+      "response_ms": 26.4,
+      "movement_ms": 1193.5,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 22,
+      "measured": true,
+      "response_ms": 16.8,
+      "movement_ms": 1231.0,
+      "frames": 75,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 22,
+      "measured": true,
+      "response_ms": 13.6,
+      "movement_ms": 1197.3,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 22,
+      "measured": true,
+      "response_ms": 24.1,
+      "movement_ms": 1206.7,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 21,
+      "measured": true,
+      "response_ms": 27.4,
+      "movement_ms": 1210.0,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 21,
+      "measured": true,
+      "response_ms": 14.5,
+      "movement_ms": 1211.1,
+      "frames": 75,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 21,
+      "measured": true,
+      "response_ms": 13.1,
+      "movement_ms": 1195.6,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 20,
+      "measured": true,
+      "response_ms": 18.1,
+      "movement_ms": 1200.3,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 22,
+      "measured": true,
+      "response_ms": 16.9,
+      "movement_ms": 1183.4,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 22,
+      "measured": true,
+      "response_ms": 20.2,
+      "movement_ms": 1202.8,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 21,
+      "measured": true,
+      "response_ms": 26.2,
+      "movement_ms": 1225.3,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 21,
+      "measured": true,
+      "response_ms": 20.8,
+      "movement_ms": 1203.1,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 19,
+      "measured": true,
+      "response_ms": 20.9,
+      "movement_ms": 1222.4,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 22,
+      "measured": true,
+      "response_ms": 17.8,
+      "movement_ms": 1231.0,
+      "frames": 76,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 22,
+      "measured": true,
+      "response_ms": 17.3,
+      "movement_ms": 1217.5,
+      "frames": 75,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 22,
+      "measured": true,
+      "response_ms": 20.8,
+      "movement_ms": 1220.1,
+      "frames": 75,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 21,
+      "measured": true,
+      "response_ms": 16.8,
+      "movement_ms": 1199.4,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 21,
+      "measured": true,
+      "response_ms": 22.0,
+      "movement_ms": 1203.4,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 21,
+      "measured": true,
+      "response_ms": 13.7,
+      "movement_ms": 1196.6,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 20,
+      "measured": true,
+      "response_ms": 22.7,
+      "movement_ms": 1220.4,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 22,
+      "measured": true,
+      "response_ms": 17.3,
+      "movement_ms": 1183.0,
+      "frames": 72,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 22,
+      "measured": true,
+      "response_ms": 22.1,
+      "movement_ms": 1204.8,
+      "frames": 74,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 21,
+      "measured": true,
+      "response_ms": 11.8,
+      "movement_ms": 1176.7,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 21,
+      "measured": true,
+      "response_ms": 13.4,
+      "movement_ms": 1194.5,
+      "frames": 73,
+      "janky": 0
+    },
+    {
+      "series": 2,
+      "key": 19,
+      "measured": true,
+      "response_ms": 20.9,
+      "movement_ms": 1205.2,
+      "frames": 74,
+      "janky": 0
+    }
+  ]
+}
