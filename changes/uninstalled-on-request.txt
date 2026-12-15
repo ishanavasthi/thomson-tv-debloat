@@ -5,3 +5,8 @@ com.FDGEntertainment.redball4.gp   # Red Ball 4 (game)
 com.pirinel.chess                  # Chess (game)
 com.google.android.videos          # Google TV / Play Movies (was disabled in batch 2, then uninstalled)
 # Also: com.google.android.backdrop app data + cache cleared (pm clear) while disabled.
+# 2026-12-15, second round on the owner's request (reinstall from Play Store if wanted):
+ch.protonvpn.android               # Proton VPN
+com.mxtech.videoplayer.television  # MX Player
+com.graymatrix.did                 # ZEE5
+com.sonyliv                        # SonyLIV

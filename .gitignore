@@ -9,3 +9,4 @@ changes/recovery-*.json
 # original unsanitized working notes; sanitized copies live in docs/
 work/
 .DS_Store
+mockups/

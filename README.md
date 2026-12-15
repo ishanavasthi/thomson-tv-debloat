@@ -25,7 +25,7 @@ After each batch the home screen was checked and the log scanned for crashes; af
 
 ## What was changed
 
-17 apps are switched off now, in five steps (17 were disabled at first; two were re-enabled and one was later uninstalled; then batch 3 and the launcher switch added three). (`com.android.tv` was already disabled at the factory and is left as it was.)
+18 apps are switched off now (batches 1a–1c: 12, batch 2: 2 still off, batch 3: 2, the stock launcher, batch 4: 1). (`com.android.tv` was already disabled at the factory and is left as it was.)
 
 | Package | What it is | Batch |
 |---|---|---|
@@ -49,6 +49,7 @@ After each batch the home screen was checked and the log scanned for crashes; af
 | `com.realtek.leanbacklauncher.partnercustomizer` | Only feeds the stock launcher's partner rows and Inputs button | 3 |
 | `com.google.android.tvrecommendations` | Stock home's recommendation / "Sponsored" row backend | 3 |
 | `com.google.android.tvlauncher` | Stock home screen. Switched off by the launcher installer once the new one became Home | launcher |
+| `com.cltv.fast` | Anoki "LiveTV X" free ad-supported channels (registers its own TV input). Real Live TV (`com.realtek.tv`), HDMI, AV and tuner inputs checked working afterwards | 4 |
 
 Batch 3 ([`lists/batch-3-stock-home-feed.txt`](lists/batch-3-stock-home-feed.txt)) was only applied after the new launcher was Home.
 
@@ -78,6 +79,10 @@ The list is in [`changes/uninstalled-on-request.txt`](changes/uninstalled-on-req
 | `com.FDGEntertainment.redball4.gp` | Red Ball 4 (game) |
 | `com.pirinel.chess` | Chess (game) |
 | `com.google.android.videos` | Google TV / Play Movies |
+| `ch.protonvpn.android` | Proton VPN |
+| `com.mxtech.videoplayer.television` | MX Player |
+| `com.graymatrix.did` | ZEE5 |
+| `com.sonyliv` | SonyLIV |
 
 Also, the Ambient screensaver's (`com.google.android.backdrop`, disabled) data and cache were cleared with `pm clear`. Re-enabling it works, but it starts like a fresh install.
 

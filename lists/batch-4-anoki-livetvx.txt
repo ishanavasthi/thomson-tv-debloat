@@ -1,0 +1,3 @@
+# batch 4 - owner request 2026-12-15. Anoki "LiveTV X" free ad-supported channels; registers its own TV input.
+# Disabled "by choice" in cleanyourtv examples/thomson-43rt1055. Real Live TV (com.realtek.tv) is untouched.
+com.cltv.fast
