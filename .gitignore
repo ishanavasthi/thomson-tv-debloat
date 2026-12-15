@@ -10,3 +10,4 @@ changes/recovery-*.json
 work/
 .DS_Store
 mockups/
+changes/config.xml.orig

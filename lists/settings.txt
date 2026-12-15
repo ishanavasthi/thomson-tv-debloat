@@ -1,0 +1,7 @@
+# Settings apply.sh sets: <namespace> <key> <value>. restore.sh puts the factory values back
+# (keys listed in changes/settings-changed.txt, factory values in tv-backup-public/).
+global window_animation_scale 0.5
+global transition_animation_scale 0.5
+global animator_duration_scale 0.5
+# Ambient (com.google.android.backdrop) is disabled in batch 2, so the screensaver must move off it first.
+secure screensaver_components com.android.dreams.basic/com.android.dreams.basic.Colors

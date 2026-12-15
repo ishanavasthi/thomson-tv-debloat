@@ -1,7 +1,9 @@
 # thomson-tv-debloat
 
 Notes, package lists and an undo script from turning off unneeded apps on a Thomson 43-inch Android TV (India).
-Apps were switched off, not removed, so those changes roll back from a Mac in a few minutes. The exception: four user-installed apps were uninstalled on the owner's request (see below); `restore.sh` cannot bring those back.
+Apps were switched off, not removed, so those changes roll back from a Mac in a few minutes. The exception: eight user-installed apps were uninstalled on the owner's request (see below); `restore.sh` cannot bring those back.
+
+**Start here:** [`docs/GUIDE.md`](docs/GUIDE.md) (how to connect, re-apply, undo and customise; written for housemates), [`launcher/README.md`](launcher/README.md) (the home screen) and [`AGENTS.md`](AGENTS.md) (rules for AI agents and anyone changing things).
 
 ## The TV
 
@@ -11,7 +13,7 @@ Apps were switched off, not removed, so those changes roll back from a Mac in a 
 | Board | Realtek RTD2841A, codename `sauve` |
 | Software | Android TV 14, build `UKRE.260524.055` |
 | Memory | 1 GB RAM (about 200 MB available before the changes, about 259 MB right after a full reboot with the stock home, about 348 MB with the new launcher) |
-| Storage | free space went from 1.07 GB (25%) to 1.85 GB (44%) |
+| Storage | free space went from 1.07 GB (25%) to 2.0 GB (47%) |
 | Home screen | cleanyourtv launcher `com.gathin.tvhome` (stock `com.google.android.tvlauncher` is switched off, not removed) |
 
 This is the same build as the `thomson-43rt1055` list in the cleanyourtv project (see Credits).
@@ -20,7 +22,7 @@ This is the same build as the `thomson-43rt1055` list in the cleanyourtv project
 
 Over wireless adb, using only `pm disable-user --user 0`. That switches an app off for the TV's user.
 The app stays on the TV and can be switched back on at any time. Disabling never uninstalls anything or clears data.
-Afterwards, on the owner's request, four user-installed apps were uninstalled and the data of the disabled Ambient screensaver was cleared (see "Uninstalled on request").
+Afterwards, on the owner's request, eight user-installed apps were uninstalled and the data of the disabled Ambient screensaver was cleared (see "Uninstalled on request").
 After each batch the home screen was checked and the log scanned for crashes; after batches 1a to 1c Netflix, Hotstar and YouTube were opened too. Batch 2 has no logged app check yet.
 
 ## What was changed
@@ -66,6 +68,8 @@ The only change to cleanyourtv before the build is in `launcher/app/src/main/res
 The APK is signed with a debug key that lives in the server's Docker volume `cleanyourtv-gradle`. Future updates must be built the same way, or the old app must be uninstalled first (Android refuses an update signed with a different key).
 `changes/installed-by-us.txt` lists the launcher so that `restore.sh` can put the stock home back and uninstall it.
 
+The grid under the dock was arranged on the TV (hold OK > Move): YouTube Music first, right after the dock. How to install, rebuild, re-theme or remove the launcher, and why a rebuild on another machine needs an uninstall first (signing key): [`launcher/README.md`](launcher/README.md). The exact APK is attached to this repo's `launcher-3.7-thomson` release.
+
 The exact lists are in [`lists/`](lists/). The evidence behind each one (what depends on it, what it was doing) is in [`docs/audit.md`](docs/audit.md).
 
 ## Uninstalled on request
@@ -102,15 +106,23 @@ Also, the Ambient screensaver's (`com.google.android.backdrop`, disabled) data a
 | Google Play Services and Play Store | Almost every app needs them, including sign-in and updates |
 | `com.netflix.tokenmanager` | Part of Netflix's activation chain with `com.netflix.ninja`; never disabled on its own in any list |
 | `com.google.android.apps.mediashell` | Chromecast built-in (casting from phones) |
-| YouTube Music (`com.google.android.youtube.tvmusic`) | Kept by choice |
+| YouTube Music (`com.google.android.youtube.tvmusic`) | Kept by choice; first tile in the grid under the dock |
 | `com.google.android.tv.remote.service` | Needed for the voice/mic button and the phone remote |
 | `com.realsil.ota`, `com.google.android.tv.dfuservice` | Remote firmware updates for the paired Bluetooth remote (re-enabled after a first, wrong guess that the remote was infrared-only) |
 | Realtek TV, HDMI, tuner and input packages (`com.realtek.*`, `com.android.providers.tv`) | They are the TV. Disabling them breaks inputs, channels or the Input/Settings buttons |
-| `com.cltv.fast` | Free-channel Live TV add-on tied into the Live TV app. **Pending check**; it is not disabled until that is looked at |
 
-## How to undo from this Mac
+## How to apply it again
 
-You need a Mac, the TV and the Mac on the same Wi-Fi, and the TV remote.
+After a factory reset or a firmware update that turned apps back on: connect (see below or [`docs/GUIDE.md`](docs/GUIDE.md)), then
+
+    ./apply.sh --dry-run
+    ./apply.sh                 # add --uninstall after a factory reset to remove the apps listed below again
+
+`apply.sh` sets [`lists/settings.txt`](lists/settings.txt), then switches off every package in `lists/batch-*.txt` that is still on. It skips batch 3 until the custom launcher is Home and refuses anything on the protected list in [`AGENTS.md`](AGENTS.md).
+
+## How to undo from a computer
+
+You need a computer (these steps use a Mac; Linux and Windows work the same with their own adb), on the same Wi-Fi as the TV, and the TV remote.
 
 1. Install adb: `brew install android-platform-tools`
 2. On the TV, turn on Wireless debugging:
@@ -136,7 +148,7 @@ You need a Mac, the TV and the Mac on the same Wi-Fi, and the TV remote.
 6. Reboot the TV once.
 
 `restore.sh` turns back on every app that is disabled now but was not disabled at the factory, puts the three animation settings and the screensaver back, then prints `PASS` if the disabled list now equals the factory snapshot.
-Details are in [`RESTORE.md`](RESTORE.md).
+Details are in [`RESTORE.md`](RESTORE.md). `restore.sh` has been dry-run against the TV but not yet run for real; the dry-run plan is correct.
 
 **Snapshot files.** The script reads the factory snapshot from `tv-backup/` if that folder exists (the original, which is not in this repo because it holds device identifiers). Otherwise it uses [`tv-backup-public/`](tv-backup-public/), a cut-down copy holding only what the script needs. A fresh clone uses the public copy.
 
@@ -185,7 +197,7 @@ With the new launcher: it came up as Home by itself; Netflix, JioHotstar, YouTub
 
 ## Known issues (not caused by the debloat)
 
-- **Remote microphone / voice does not work.** The remote has no dedicated mic button and voice last worked about a year ago, so this predates the changes. Logs show the Bluetooth remote reaches the TV but every connection drops within about 0.1 s (`CONNECTION_FAILED_ESTABLISHMENT`), typical of a stale pairing. Suggested fix: Settings > Remotes & Accessories > select the remote > **Forget**, then pair it again with the button combination from the remote's manual.
+- **Remote voice (Google Assistant button) does not work.** The voice key is the Assistant button between Vol− and Vol+; it needs the remote's Bluetooth link, while the other buttons also work over infrared. Voice last worked about a year ago, so this predates the changes. Logs show the Bluetooth remote reaches the TV but every connection drops within about 0.1 s (`CONNECTION_FAILED_ESTABLISHMENT`), typical of a stale pairing. Fix: Settings > Remotes & Accessories > the remote > **Forget**, then **Add accessory** and hold **Home, then also Back** for 5–7 s until the light blinks (steps in [`docs/GUIDE.md`](docs/GUIDE.md#remote-voice-and-google-assistant)).
 - **Google "Verify it's you" prompt when opening the Play Store.** Google is asking one of the Google accounts on the TV for its password again. It is server-side and unrelated to the debloat. Pressing Back dismisses it; signing in again for that account stops it.
 - **JioHotstar "Invalid user session" (HTTP_401).** Already present in the very first screenshot, before any change. Fixed by clearing the app's data and signing in again; the owner confirmed it works.
 
@@ -198,7 +210,12 @@ Settings > System > Developer options > turn **Wireless debugging** off and **US
 
 | Path | What |
 |---|---|
+| `apply.sh` | Applies the settings and lists again (factory reset, firmware update) |
 | `restore.sh`, `RESTORE.md` | The undo script and its plain-language notes |
+| `docs/GUIDE.md` | How-to recipes: connect, apply, undo, switch apps on/off, Live TV, remote pairing, close debugging |
+| `AGENTS.md` (`CLAUDE.md` points to it) | Rules for AI agents: what never to touch, how to record changes, privacy |
+| `launcher/README.md`, `launcher/theme-base/` | Installing, rebuilding, theming and removing the home screen |
+| `lists/settings.txt` | The settings `apply.sh` sets |
 | `launcher/config.xml.patch` | The one config change made to the cleanyourtv launcher before building it |
 | `docs/bench/` | Benchmark output, stock home vs the new launcher |
 | `lists/` | The exact packages disabled, per batch |
@@ -218,7 +235,9 @@ In the `docs/` notes the TV's address is written as `192.168.1.x:<port>` and loc
 
 ## Next steps / not done yet
 
-- **Close the debugging port.** Network adb is still on; see "Closing the debugging door" above.
-- **DRM / playback: done.** Netflix playback was verified by the owner after the changes (picture and sound, HD), the logs show Widevine L1 supported and licence keys granted, and the owner confirmed JioHotstar playback after the data clear and sign-in.
-- **Launcher themes.** Themes from cleanyourtv's `themes/` folder can be pushed to the TV later without rebuilding the launcher.
-- **`com.cltv.fast`.** Pending check (see above).
+- **Close the debugging port** when nobody needs adb: see "Closing the debugging door" above.
+- **Play Store install test**: the owner will install an app from the Play Store to confirm installs still work.
+- **Remote voice**: re-pair the remote (Known issues above).
+- **Optional: free about 31 MB** by removing LiveTV X's update (`pm uninstall-system-updates com.cltv.fast`; it stays disabled). See [`docs/GUIDE.md`](docs/GUIDE.md#live-tv).
+- **Optional: a real `restore.sh` run** to prove rollback end to end (then `apply.sh` and the launcher install put everything back).
+- **DRM / playback: done.** Netflix playback verified by the owner (picture and sound, HD), logs show Widevine L1 and licence keys granted, JioHotstar confirmed after the data clear and sign-in.
