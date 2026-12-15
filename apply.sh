@@ -102,7 +102,7 @@ for f in "$LISTS"/batch-*.txt; do
     if ! grep -qxF -- "$pkg" "$TMP/all.txt"; then echo "skip  $pkg (not on this TV)"; continue; fi
     if grep -qxF -- "$pkg" "$TMP/disabled.txt"; then echo "ok    $pkg (already off)"; continue; fi
     echo "off   $pkg"
-    act pm disable-user --user 0 "$pkg" >/dev/null || { echo "disable failed: $pkg" >&2; RC=1; }
+    act pm disable-user --user 0 "$pkg" || { echo "disable failed: $pkg" >&2; RC=1; }
   done < "$TMP/list.txt"
 done
 

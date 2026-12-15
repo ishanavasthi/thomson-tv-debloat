@@ -45,7 +45,11 @@ sets it as Home, checks it, and only then switches the stock home off.
 
 3. Install (replace the address with the TV's):
 
-       SKIP_BUILD=1 TV_HOST=192.168.1.x:5555 launcher/build-and-install.sh
+       adb connect 192.168.1.x:5555
+       SKIP_BUILD=1 TV_ADB_BINARY="$(command -v adb)" TV_HOST=192.168.1.x:5555 launcher/build-and-install.sh
+
+   `TV_ADB_BINARY` makes cleanyourtv's tools use your already connected adb (this is how it was installed). Without it they use
+   their own Python adb client, which needs plain port 5555 and shows a new "Allow debugging?" prompt on the TV.
 
 4. Press Home on the remote. Then run `./apply.sh` from this repo once more: it now also applies batch 3.
 
@@ -78,9 +82,10 @@ The release APK of this repo is signed with the same key as the one on the TV, s
 
 ## Change the look or the dock without rebuilding (themes)
 
-A theme is a folder with a `config.json` (and optionally wallpapers). Pushing one overlays the built-in config, so
-**always keep this TV's `dock_apps` and `hidden_apps` in it**, or the dock goes back to cleanyourtv's default order and the
-Live TV tile comes back. [`theme-base/config.json`](theme-base/config.json) holds exactly those two keys.
+A theme is a folder with a `config.json` (and optionally wallpapers). Pushing one overlays the built-in config: a key the
+theme leaves out keeps this TV's value, but most shipped themes set their own `dock_apps` (and `default` also sets
+`hidden_apps`), which would replace this TV's dock and bring the Live TV tile back. So **merge this TV's two keys into any
+theme before pushing it**. [`theme-base/config.json`](theme-base/config.json) holds exactly those two keys.
 
 Example: the `aurora` theme with this TV's dock, from the cleanyourtv clone:
 
@@ -88,11 +93,11 @@ Example: the `aurora` theme with this TV's dock, from the cleanyourtv clone:
     # merge our two keys into the theme's config.json (theme-base wins):
     python3 -c 'import json,sys; t=json.load(open(sys.argv[1])); t.update(json.load(open(sys.argv[2]))); json.dump(t,open(sys.argv[1],"w"),indent=2)' \
         ~/my-theme/config.json /path/to/thomson-tv-debloat/launcher/theme-base/config.json
-    TV_HOST=192.168.1.x:5555 tools/theme.sh ~/my-theme
+    TV_ADB_BINARY="$(command -v adb)" TV_HOST=192.168.1.x:5555 tools/theme.sh ~/my-theme
 
-- Back to the built-in look: `TV_HOST=... tools/theme.sh --reset`
+- Back to the built-in look: `TV_ADB_BINARY="$(command -v adb)" TV_HOST=... tools/theme.sh --reset`
 - Every key is listed in cleanyourtv's `themes/README.md`. Useful ones: `dock_apps` (change the dock), `hidden_apps`,
-  `columns`, `rows_below_dock`, `reduced_motion`, `wallpaper`.
+  `columns`, `rows_below_dock` (0, the built-in value, keeps the grid below the screen edge: scroll down to it), `reduced_motion`, `wallpaper`.
 - On a 1 GB TV, prefer a theme with a single `wallpaper.jpg` or none. Rotating wallpaper collections and glass effects
   cost memory and GPU time.
 - Pushing a theme also clears column and motion choices made in Launcher settings on the TV. The tile order may need redoing.

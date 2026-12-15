@@ -109,7 +109,8 @@ See [`../launcher/README.md`](../launcher/README.md):
 
         adb -s 192.168.1.x:5555 shell pm uninstall-system-updates com.cltv.fast
 
-    (Not done yet. To bring it back, run `pm enable com.cltv.fast`; Play may update it again.)
+    Not run on this TV yet, so check with `pm path com.cltv.fast` afterwards: it should point to `/product/app/FAST`. It stays
+    disabled. To bring LiveTV X back, run `pm enable com.cltv.fast`; the Play Store may update it again.
 
 ## Remote, voice and Google Assistant
 

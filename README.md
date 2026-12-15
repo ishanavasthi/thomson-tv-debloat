@@ -148,7 +148,7 @@ You need a computer (these steps use a Mac; Linux and Windows work the same with
 6. Reboot the TV once.
 
 `restore.sh` turns back on every app that is disabled now but was not disabled at the factory, puts the three animation settings and the screensaver back, then prints `PASS` if the disabled list now equals the factory snapshot.
-Details are in [`RESTORE.md`](RESTORE.md). `restore.sh` has been dry-run against the TV but not yet run for real; the dry-run plan is correct.
+Details are in [`RESTORE.md`](RESTORE.md). `restore.sh` has been dry-run against the TV but not yet run for real, and its last dry-run predates batch 4: run `./restore.sh --dry-run` again before relying on it.
 
 **Snapshot files.** The script reads the factory snapshot from `tv-backup/` if that folder exists (the original, which is not in this repo because it holds device identifiers). Otherwise it uses [`tv-backup-public/`](tv-backup-public/), a cut-down copy holding only what the script needs. A fresh clone uses the public copy.
 

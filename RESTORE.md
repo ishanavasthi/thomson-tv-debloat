@@ -52,4 +52,4 @@ The factory values the script uses are in `tv-backup-public/` (the full raw snap
 ## Redo the changes later
 `./apply.sh` puts the debloat back; [`launcher/README.md`](launcher/README.md) reinstalls the home screen.
 
-Status: `restore.sh` has been dry-run against the TV (the plan above) but not yet run for real.
+Status: `restore.sh` has been dry-run against the TV but not yet run for real; the last dry-run predates batch 4, so run `--dry-run` first.
